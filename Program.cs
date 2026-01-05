@@ -1,4 +1,8 @@
 
+using System;
+using Library.Context;
+using Microsoft.EntityFrameworkCore;
+
 namespace Library
 {
     public class Program
@@ -13,6 +17,7 @@ namespace Library
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+            builder.Services.AddDbContext<LibraryDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnectionString")));
 
             var app = builder.Build();
 
