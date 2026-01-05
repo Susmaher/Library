@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Library.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Library.Context
 {
@@ -7,5 +8,8 @@ namespace Library.Context
         public LibraryDbContext(DbContextOptions options) : base(options)
         {
         }
+
+        public DbSet<Book> Books { get; set; }
+        public DbSet<Author> Authors { get; set; }
     }
 }
